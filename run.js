@@ -5,7 +5,7 @@ const UP = { // rare: 0 common, 1 rare, 2 one of a kind
   shirt: { name: 'Fire shirt', say: 'Flames and lava hurt 25% less', icon: 'shirt', rare: 0, max: 3 },
   wool: { name: 'Wool socks', say: 'You freeze half as fast', icon: 'snow', rare: 0, max: 2 },
   pack: { name: 'Quick pack', say: 'The chute is ready 20% sooner', icon: 'chute', rare: 0, max: 3 },
-  magnet: { name: 'Magnet', say: 'Chips fly to you from further off', icon: 'chip', rare: 0, max: 3 },
+  magnet: { name: 'Magnet', say: 'XP orbs fly to you from further off', icon: 'chip', rare: 0, max: 3 },
   shelter: { name: 'Fire shelter', say: 'A shield that takes one hit', icon: 'shelter', rare: 0, max: 99 },
   lunch: { name: 'Hot lunch', say: 'Heal 50 right now', icon: 'heart', rare: 0, max: 99 },
   feet: { name: 'Light feet', say: 'Trees, rock and water never slow you', icon: 'boot', rare: 1, max: 1 },
@@ -13,7 +13,7 @@ const UP = { // rare: 0 common, 1 rare, 2 one of a kind
   steam: { name: 'Steam roll', say: 'A roll puts out fire and lava round you', icon: 'roll', rare: 1, max: 1 },
   glide: { name: 'Big wing', say: 'You stay up half as long again', icon: 'chute', rare: 1, max: 1 },
   luck: { name: 'Third choice', say: 'Three things to choose from, not two', icon: 'dice', rare: 1, max: 1 },
-  dog: { name: 'Cinder the dog', say: 'A good dog who fetches chips', icon: 'paw', rare: 1, max: 1 },
+  dog: { name: 'Cinder the dog', say: 'A good dog who fetches XP orbs', icon: 'paw', rare: 1, max: 1 },
   wind2: { name: 'Second wind', say: 'Below a third of your health, run 30% faster', icon: 'gust', rare: 1, max: 1 },
   radio: { name: 'Early warning', say: 'Every warning lasts 2 seconds longer', icon: 'radio', rare: 1, max: 1 },
   cloud: { name: 'Pet rain cloud', say: 'It follows you and rains on fire and lava', icon: 'rain', rare: 2, max: 1 },
@@ -36,7 +36,7 @@ const rec = save.rec; let run = null; const goodRun = q => q && typeof q === 'ob
 if (save.run && save.run.up && typeof save.run.up === 'object') delete save.run.up.mate; // you jump alone now
 if (!goodRun(save.run)) save.run = null;
 const has = k => run && run.up[k] || 0;
-const chuteOpen = id => id === 'classic' || rec.own.includes(id) || !!({ firebird: rec.time >= 90, gull: rec.time >= 240, tiger: rec.lived >= 30, rays: rec.marks >= 5, night: rec.dark >= 1, gold: rec.most >= 3 })[id];
+const chuteOpen = id => id === 'classic' || rec.own.includes(id) || !!({ firebird: rec.time >= 90, gull: rec.time >= 240, tiger: rec.lived >= 30, rays: rec.marks >= 5 || rec.flares >= 5, night: rec.dark >= 1, gold: rec.most >= 3 })[id];
 const newChute = () => Object.keys(CHUTES).find(id => id !== 'classic' && chuteOpen(id) && !rec.told.includes(id)); // one you have earned but not been shown
 const maxHp = () => 100 + 25 * has('bark'), chipsFor = l => 10 + l * 3, roll = n => Math.floor(Math.random() * n);
 function startRun() { if (save.run) bank(save.run); run = { v: 4, secs: 0, dist: 0, hp: 100, up: {}, lvl: 0, chips: 0, shield: 0, lived: 0, kinds: {}, sim: 100 + roll(900), coins: 0, got: 0, byTime: 0, byUp: 0, gear: save.pack.slice() }; for (const k of save.pack) if (k === 'shelter') run.shield++; else run.up[k] = has(k) + 1; save.pack = []; run.hp = maxHp(); rec.runs++; save.run = null; save.seen = 1; keep(); beginJump(); }

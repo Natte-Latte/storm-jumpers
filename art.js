@@ -129,7 +129,7 @@ around: ['a..aa..a.', 'ab.bb.ba.', '.........', 'ab.....ba', 'ab..5..ba', 'ab...
   mute: ['....g....', '...gg....', 'gggg.a.a.', 'gggg..a..', 'gggg..a..', 'gggg.a.a.', '...gg....', '....g....'],
   cup: ['.ddddddd.', 'dcddddddd', 'd.cdddd.d', 'd.cdddd.d', '.ddcddd.', '...ddd...', '....d....', '...ddd...', '..ddddd..'],
   lock: ['..222..', '.2...2.', '.2...2.', 'ddddddd', 'dddKddd', 'dddKddd', 'ddddddd'],
-  chip: ['.k.k.k.k.', 'kkkkkkkkk', '.kjjjjjk.', 'kkj77jjkk', '.kj7kjjk.', 'kkjjkjjkk', '.kjjjjjk.', 'kkkkkkkkk', '.k.k.k.k.'],
+  chip: ['..kkkkk..', '.k777kkk.', 'k7g77kkkk', 'k777kkkkk', 'kk7kkkkjk', 'kkkkkkkjk', 'kkkkkkjjk', '.kkkjjjk.', '..kkkkk..'],
   quake: ['444444444', '4f4f4K4f4', '444KK4444', '11KK11111', '111KKK111', '1111KK111', '111KK1111', '11KK11111'],
   wave: ['....777..', '..77667..', '.7666.77.', '.766...7.', '7666.....', '76666....', '666666677', '666666666'],
   bolt: ['....ddd..', '...ddd...', '..ddd....', '.dddddd..', '...ddd...', '..ddd....', '..dd.....', '.dd......', '.d.......'],
