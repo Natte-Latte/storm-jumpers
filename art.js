@@ -123,6 +123,7 @@ around: ['a..aa..a.', 'ab.bb.ba.', '.........', 'ab.....ba', 'ab..5..ba', 'ab...
   whirl: ['aabbbbbaa', '.aabbbaa.', '..abcba..', '..aabba..', '...aba...', '...ab....', '....b....', '....a....'],
   ember: ['......a..', '.....ab..', '....abb..', '..abbca..', '.abccba..', '.bcccb...', '.abcba...', '..aba....'],
   dice: ['ggggggggg', 'gKgggggKg', 'ggggggggg', 'ggggKgggg', 'ggggggggg', 'gKgggggKg', 'ggggggggg'],
+  clover: ['.ff...ff.', 'ffff.ffff', 'ffffeffff', '.ffeeeff.', '...eee...', '.ffeeeff.', 'ffffeffff', 'ffff.eff.', '.ff...ee.'],
   coin: ['..ddddd..', '.dcccccd.', 'dccdddccd', 'dcddd1dcd', 'dcdd1ddcd', 'dcd1111cd', 'dcdd1ddcd', 'dcd1dddcd', '.dbbbbbd.', '..ddddd..'],
   bag: ['...111...', '..1...1..', '.4444444.', '444444444', '445555544', '44d555d44', '444444444', '411111114', '.4444444.'],
   sound: ['....g....', '...gg..g.', 'gggg.g..g', 'gggg..g.g', 'gggg..g.g', 'gggg.g..g', '...gg..g.', '....g....'],
