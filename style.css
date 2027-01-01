@@ -1,0 +1,8 @@
+@font-face { font-family: 'Jersey 15'; src: url(jersey.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Jacquard 12'; src: url(jacquard.woff2) format('woff2'); font-display: swap; }
+* { box-sizing: border-box; margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: none; background: #0c1020; color-scheme: dark; }
+body { position: fixed; inset: 0; }
+canvas { position: absolute; left: 0; top: 0; touch-action: none; }
+#c { image-rendering: pixelated; }
+#safe { position: absolute; visibility: hidden; pointer-events: none; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }

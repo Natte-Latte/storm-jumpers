@@ -1,0 +1,14 @@
+# system files
+.DS_Store
+Thumbs.db
+
+# editors
+.vscode/
+.idea/
+*.swp
+
+# tools, logs and secrets
+node_modules/
+*.log
+.env
+.env.*
