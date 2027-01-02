@@ -3,10 +3,10 @@
   V.cv = document.getElementById('c'); UI.cv = document.getElementById('t'); setSound(save.sound); sizeUp();
   const down = e => {
     e.preventDefault(); wake(); const b = UI.at(e.clientX, e.clientY); if (b) { UI.down = b.id; UI.downBy = e.pointerId; if (b.press) b.press(); UI.dirty = true; return; } if (G.paused || G.pick) return;
-    if (G.mode === 'plane') { leap(); return; } if (G.mode === 'ride' && (G.J.alt < FLAREAT || G.stick)) { tapSky(); G.tapped = e.pointerId; } if (['live', 'fall', 'ride'].includes(G.mode) && !G.stick) G.stick = { t0: G.t, moved: 0, id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY };
+    if (G.mode === 'plane') { leap(); return; } if (['live', 'fall', 'ride'].includes(G.mode) && !G.stick) G.stick = { t0: G.t, moved: 0, id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY };
   }, move = e => { if (G.stick && G.stick.id === e.pointerId) { const s = G.stick; s.x = e.clientX; s.y = e.clientY; const q = Math.hypot(s.x - s.x0, s.y - s.y0); if (q > 9) s.moved = 1; if (q > 52) { s.x0 += (s.x - s.x0) * (1 - 52 / q); s.y0 += (s.y - s.y0) * (1 - 52 / q); } } },
     up = e => { wake();
-      const did = G.tapped === e.pointerId; if (did) G.tapped = null; if (G.stick && G.stick.id === e.pointerId) { const s = G.stick; G.stick = null; if (!did && !s.moved && G.t - s.t0 < .3 && e.type !== 'pointercancel') tapSky(); } else if (!did && G.mode === 'fall' && !(UI.down && UI.downBy === e.pointerId)) tapSky();
+      if (G.stick && G.stick.id === e.pointerId) { const s = G.stick; G.stick = null; if (!s.moved && G.t - s.t0 < .3 && e.type !== 'pointercancel') tapSky(); } else if (G.mode === 'fall' && !(UI.down && UI.downBy === e.pointerId)) tapSky();
       if (UI.down && UI.downBy === e.pointerId) { const id = UI.down, b = UI.hits.find(q => q.id === id), on = UI.at(e.clientX, e.clientY); UI.down = null; UI.dirty = true; if (b && (b.press || on && on.id === id) && e.type !== 'pointercancel') { if (!b.press) sfx('tick'); b.fn(); } }
     };
   const t = UI.cv; t.addEventListener('pointerdown', down); window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up); document.addEventListener('touchend', wake); for (const k of ['touchstart', 'touchmove', 'contextmenu', 'gesturestart', 'dblclick']) document.addEventListener(k, e => e.preventDefault(), { passive: false });
@@ -15,7 +15,7 @@
   let rz = 0; window.addEventListener('resize', () => { rz = 2; }); window.addEventListener('orientationchange', () => { rz = 20; });
   let last = 0, uiT = 0; const tries = (f, a, b) => { try { f(a, b); } catch (e) { G.fault = e; if (location.hash === '#test') document.title = `${e.message} | ${String(e.stack).split('\n').slice(1, 5).join(' < ').replace(/\s+at |https?:\S+\//g, ' ')}`; } }; // one bad moment never stops the picture
   const loop = now => {
-    requestAnimationFrame(loop); const dt = Math.min(.16, Math.max(0, (now - last) / 1000 || 0)); last = now; if (rz > 0 && --rz % 2 === 0 || V.w !== window.innerWidth || V.ih !== window.innerHeight) sizeUp();
+    requestAnimationFrame(loop); const dt = Math.min(.16, Math.max(0, (now - last) / 1000 || 0)); last = now; if (rz > 0 && --rz % 2 === 0 || V.w !== window.innerWidth || V.h !== window.innerHeight) sizeUp();
     if (!G.paused) tries(tick, dt); else if (AC && engG) engG.gain.setTargetAtTime(0, AC.currentTime, .05); const play = PLAY.includes(G.mode) && G.me, still = G.still ?? (G.still = matchMedia('(prefers-reduced-motion: reduce)').matches); if (play && !G.paused) tries(drawWorld); else if (G.mode === 'title') tries(drawScene, still ? 2.3 : G.t, still); uiT += dt; const every = G.mode === 'load' ? .04 : G.mode === 'title' ? 9 : G.mode === 'shop' || G.mode === 'chars' || G.mode === 'over' && G.t - G.overT < 1.4 ? .08 : G.mode === 'fall' || G.mode === 'ride' ? .034 : G.paused || ['over', 'locker', 'records'].includes(G.mode) ? 9 : G.mode === 'live' ? (G.pick && G.pick.t < .7 || G.pops.length || G.me?.air ? .034 : .066) : .1; if (UI.dirty || uiT > every) { uiT = 0; UI.dirty = false; tries(drawUI); }
   };
   // load the wood, the paper and the letters, then paint the sprites a slice at a time
