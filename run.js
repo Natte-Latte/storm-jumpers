@@ -18,7 +18,7 @@ const UP = { // rare: 0 common, 1 rare, 2 one of a kind. kind is a word for what
   clover: { kind: 'luck', say: 'Better upgrades turn up more often', icon: 'clover', rare: 0, fx: n => '+' + pc(FX.clover(n)) + ' luck' },
   shelter: { kind: 'shield', say: 'Half a shield. Two halves make one, and it takes a whole hit', icon: 'shelter', rare: 0 },
   lunch: { kind: 'food', say: 'Heal 25 right now', icon: 'heart', rare: 0 },
-  feet: { kind: 'footing', say: 'Trees, brush and rock slow you less', icon: 'boot', rare: 1, fx: n => pc(FX.feet(n)) + ' less' },
+  feet: { kind: 'footing', say: 'Rough ground slows you less, and you climb faster', icon: 'boot', rare: 1, fx: n => pc(FX.feet(n)) + ' less' },
   spring: { kind: 'roll', say: 'Shorter rest after a roll. Every fourth one adds a roll', icon: 'roll', rare: 1, max: 20, fx: n => `${num2(FX.rest(n))} s${n % 4 ? '' : `, ${FX.spring(n)} rolls`}` },
   steam: { kind: 'steam', say: 'A roll puts out fire and lava round you', icon: 'roll', rare: 1, fx: n => num1(FX.steam(n) / 12) + ' m' },
   glide: { kind: 'glide', say: 'You glide for longer', icon: 'chute', rare: 1, fx: n => num1(FX.glide(n)) + ' s' },

@@ -5,7 +5,7 @@ const CHARS = {
     helm: '#e8442a', shirt: '#f2be34', pants: '#43683a', skin: '#e8b088', pack: '#c8562a' },
   sprinter: { name: 'Sprinter', price: 300, buffs: [['boot', 'Runs 8% faster'], ['roll', 'Ready to roll again 20% sooner']], run: 1.08, rest: .8,
     hat: 'band', helm: '#ff5aa0', hair: '#2a1c24', shirt: '#2ab8b0', pants: '#2c3458', skin: '#8a5a3c', pack: '#f4f4f0', boot: '#f4f4f0', glove: '#8a5a3c', stripe: '#ff5aa0' },
-  ranger: { name: 'Ranger', price: 500, buffs: [['boot', 'Trees, brush and rock slow you 50% less'], ['star', 'Climbs banks without slowing down']], give: { feet: 4 }, climb: 1,
+  ranger: { name: 'Ranger', price: 500, buffs: [['boot', 'Trees, brush and rock slow you 50% less'], ['star', 'Climbs walls twice as fast']], give: { feet: 4 }, climb: 1,
     hat: 'brim', helm: '#8a6a3a', hair: '#a8482a', shirt: '#5a8a3a', pants: '#6a4a34', skin: '#f0c8a0', pack: '#3a5a3a', band: '#3a2a20' },
   prospector: { name: 'Prospector', price: 700, buffs: [['coin', 'Earns 30% more coins'], ['clover', 'Has 28% more luck']], give: { clover: 2 }, coin: 1.3,
     hat: 'lamp', helm: '#3f86d8', shirt: '#b8402e', pants: '#3a62a0', skin: '#e0a078', pack: '#8a5a30', beard: '#e8e0d0', stripe: '#3a62a0' },

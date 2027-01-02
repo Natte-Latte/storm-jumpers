@@ -24,7 +24,7 @@ You can't roll in water. Roll into it and you dive in head first.
 ## How it works
 
 - **Seven disasters:** wildfire, earthquake, tornado, tsunami, lightning storm, volcano and blizzard. One at a time with long warnings for the first 80 seconds, then more and more at once.
-- **High and low ground:** the country has seven steps, from river valleys to bare, snowy peaks, with tall cliffs and worn gullies between them. Climbing slows you a little, and you jump down off ledges. Every tsunami leaves the water one step higher, up to three times, right behind the wave, so the low ground goes under. The top four steps never flood, and a tsunami can't reach the hilltops. Water always slows you down, whatever you have picked up.
+- **High and low ground:** the country has seven steps, from river valleys to bare, snowy peaks, with tall cliffs and worn gullies between them. Grassy slopes you run up, a little slower. Brown ledges you jump, up or down. Gray rock walls you climb: hold toward the wall to go up, let go to hang on, pull away to come down. A hit knocks you back to the foot of the wall, unless a shield takes it. The chute lifts you off a wall, and a roll lets go of it. Every tsunami leaves the water one step higher, up to three times, right behind the wave, so the low ground goes under. The top four steps never flood, and a tsunami can't reach the hilltops. Water always slows you down, whatever you have picked up.
 - **Upgrades:** pick up blue XP orbs. When you have enough, the game stops and you choose an upgrade from a menu. Upgrades last for that run. Every one is a small step, they all stack, and each card shows what one more adds. The first of each has a plain name, like Hiking boots. After that the names are drawn at random from that upgrade's own list, and none comes up twice in a run. About one card in a hundred is one of a kind, and a Lucky clover improves your odds.
 - **Coins:** every ten seconds alive pays 2 coins in the first minute, 4 in the second, 6 in the third and so on. Every upgrade pays 5 or more. Coins are only ever earned by playing.
 - **Characters:** eight of them, each with its own look and two buffs. The Rookie is free. The rest cost 300 to 2,500 coins, once, and are yours for good.
@@ -44,7 +44,7 @@ Everything is saved in the browser you play in.
 - `things.js` how the disasters look, `view.js` the world, `dive.js` the skydive: the camera behind you, the landscape below, the sky and the clouds, `jump.js` the plane, the parachute and the flare
 - `cover.js` the main screen, `screens.js` and `ui.js` the menus and gauges, `sound.js` all sound, `main.js` input and loading
 
-To change how hard it is, start with `STAGES`, `softAt`, `lvlNow` and `gapAt` in `sim.js`. To change what coins buy, see `PRICE` and `SLOTS` in `run.js`. What each stack is worth is in `FX`, and the odds are in `oddsNow`, both in `run.js`. Where each step of the land begins comes from `STEPS`, how tall it is from `LIFTS`, and how far the water can rise is `TOPSEA`, both in `land.js`.
+To change how hard it is, start with `STAGES`, `softAt`, `lvlNow` and `gapAt` in `sim.js`. To change what coins buy, see `PRICE` and `SLOTS` in `run.js`. What each stack is worth is in `FX`, and the odds are in `oddsNow`, both in `run.js`. How steep a wall or a ledge has to be is `WALLAT` and `LEDGEAT` in `land.js`, and how fast you climb is `CLIMBS` in `game.js`. Where each step of the land begins comes from `STEPS`, how tall it is from `LIFTS`, and how far the water can rise is `TOPSEA`, both in `land.js`.
 
 ## Fonts
 

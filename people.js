@@ -17,6 +17,9 @@ function poseOf(kind, f) {
   else if (kind === 'dive') { const u = Math.round(f * 4), L = [.75, 1.3, 1.62, 2.05][u]; P.lean = L; P.legs = [[[-.5, -1.2, -1.66, -2.2][u], [.5, .2, .06, .1][u]], [[-.15, -1.05, -1.6, -2.1][u], [.8, .3, .1, .12][u]]]; const q = [2.3, 1.75, 1.45, 1.02][u] - L * .5; P.arms = [[q, .06], [q, .06]]; P.hop = .25; }
   else if (kind === 'leap') { P.lean = .3; P.legs = [[1.1, .7], [-.9, .6]]; P.arms = [[2.3, .3], [-.9, .4]]; P.hop = .3; }
   else if (kind === 'hang') { P.lean = 0; P.legs = [[.35 + .12 * sinT(a), .5], [.1 - .12 * sinT(a), .4]]; P.arms = [[2.7, .25], [2.7, .25]]; P.out = .22; P.hop = .1; }
+  else if (kind === 'climb') { const u = sinT(a), v = -u; P.lean = .1; P.turn = .16 * u; P.hop = .06 + .05 * Math.abs(cosT(a)); P.out = .16; P.legs = [[.95 + .5 * v, 1.25 + .55 * v], [.95 + .5 * u, 1.25 + .55 * u]]; P.arms = [[2.45 + .42 * u, .25 + .3 * v], [2.45 + .42 * v, .25 + .3 * u]]; } // hand over hand, the opposite knee coming up
+  else if (kind === 'uphill') { P.lean = .56; P.legs = [leg(a), leg(a + 3.14159)].map(([h, k]) => [h * .9 + .2, k * 1.05]); P.arms = [arm(a), arm(a + 3.14159)]; P.hop = .05 * Math.max(0, cosT(2 * a + .5)); P.turn = .16 * sinT(a); }
+  else if (kind === 'land') { P.lean = .5; P.legs = [[.9, 1.5], [.5, 1.3]]; P.arms = [[-.5, .5], [-.7, .5]]; P.out = .3; }
   else if (kind === 'flare') { P.lean = -.1; P.legs = [[1, .5], [.75, .5]]; P.arms = [[.4, .3], [.4, .3]]; P.out = .2; P.hop = .1; }
   return P;
 }
@@ -53,7 +56,7 @@ function figure(p, L, kind, f) {
   if (L.hat) headgear(L, O, B, hd, kind, f); else if (L.folk) { O(L.hair, ...hd(0, .07, .04), .195, .18); if (L.long) B(L.hair, hd(0, .02, .12), hd(0, -.22, .14), .13, .08); }
   else { O(L.helm, ...hd(0, .12, .05), .195, .15); B(L.helm, hd(-.13, .1, -.09), hd(.13, .1, -.09), .055); B(L.helm, hd(0, .1, -.08), hd(0, .115, -.2), .08, .06); O('#fff4d0', ...hd(0, .2, -.13), .045, .04); B('#2c2a36', hd(0, -.02, .14), hd(0, -.12, .16), .1, .08); }
 }
-const FRAMES = { run: 8, hose: 8, spray: 2, idle: 2, dig: 6, wave: 4, swim: 4, tuck: 6, dive: 4, leap: 1, hang: 4, flare: 1 }, folkPix = new Map();
+const FRAMES = { run: 8, hose: 8, spray: 2, idle: 2, dig: 6, wave: 4, swim: 4, tuck: 6, dive: 4, leap: 1, hang: 4, flare: 1, climb: 6, uphill: 8, land: 1 }, folkPix = new Map();
 // a picture of one person: who, doing what, facing which of eight ways (0 right, 2 toward you, 4 left, 6 away), and how far through it
 function person(L, kind, dir, f, ppm = PP) {
   const n = FRAMES[kind], i = ((Math.floor(f) % n) + n) % n, key = (L.id ?? (L.id = ++person.n)) * 100000 + kind.charCodeAt(0) * 800 + kind.length * 97 * 8 + (dir & 7) * 10 + i + ppm * 1e8; let s = folkPix.get(key); if (s) return s;
