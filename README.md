@@ -15,6 +15,7 @@ Play at https://natte-latte.github.io/storm-jumpers/ or open `index.html` in a b
 | Run, steer | drag anywhere | arrows or WASD |
 | Roll through danger | ROLL | shift |
 | Glide over danger | CHUTE | space |
+| Dive head first while skydiving | hold still | hold space |
 | Flare near the ground | tap CHUTE again | space |
 | Pause | the menu button | P |
 
@@ -23,11 +24,11 @@ You can't roll in water. Roll into it and you dive in head first.
 ## How it works
 
 - **Seven disasters:** wildfire, earthquake, tornado, tsunami, lightning storm, volcano and blizzard. One at a time with long warnings for the first 80 seconds, then more and more at once.
-- **High and low ground:** the country has five steps, from river valleys to hilltops. Climbing slows you a little. Every tsunami leaves the water one step higher, up to three times, so the low ground goes under. The top two steps never flood, and a tsunami can't reach the hilltops. Water always slows you down, whatever you have picked up.
+- **High and low ground:** the country has five steps, from river valleys to hilltops. Climbing slows you a little. Every tsunami leaves the water one step higher, up to three times, right behind the wave, so the low ground goes under. The top two steps never flood, and a tsunami can't reach the hilltops. Water always slows you down, whatever you have picked up.
 - **Upgrades:** pick up blue XP orbs. When you have enough, the game stops and you choose an upgrade from a menu. Upgrades last for that run. Every one is a small step, they all stack, and each card shows what one more adds. The first of each has a plain name, like Hiking boots. After that the names are drawn at random from that upgrade's own list, and none comes up twice in a run. About one card in a hundred is one of a kind, and a Lucky clover improves your odds.
 - **Coins:** every ten seconds alive pays 2 coins in the first minute, 4 in the second, 6 in the third and so on. Every upgrade pays 5 or more. Coins are only ever earned by playing.
 - **Characters:** eight of them, each with its own look and two buffs. The Rookie is free. The rest cost 300 to 2,500 coins, once, and are yours for good.
-- **Shop:** pack gear to start your next run with. Gear lasts that one run. A bigger bag is yours for good.
+- **Shop:** pack gear to start your next run with. Gear lasts that one run, and gets a step stronger every minute for the first ten. A bigger bag is yours for good.
 - **Parachutes:** seven designs, unlocked by playing.
 
 Everything is saved in the browser you play in.

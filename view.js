@@ -1,8 +1,11 @@
 /* Draws the country, the disasters and you on a small canvas of chunky pixels, then the words and the wood on a sharp one above it. */
 const V = { cv: null, g: null, W: 0, H: 0, k: 2 };
+/* On an iPhone, a page on the Home Screen is told it is shorter than it is, by exactly the strip behind the clock, which leaves a dark band at
+   the bottom. When the numbers match that, and nothing else, the page takes the whole screen. */
+function tall() { const w = window.innerWidth, h = window.innerHeight, s = window.screen || {}, full = Math.max(s.width || 0, s.height || 0), p = document.getElementById('safe'), top = p && parseFloat(getComputedStyle(p).paddingTop) || 0, fix = h > w && w === Math.min(s.width, s.height) && top > 19 && Math.abs(full - h - top) < 4, H = fix ? full : h; if (document.body && document.body.style) { const q = fix ? H + 'px' : ''; if (document.body.style.height !== q) { document.body.style.height = q; document.documentElement.style.height = q; } } return H; }
 function sizeUp() {
   const probe = document.getElementById('safe'), cs = probe && getComputedStyle(probe), px = k => parseFloat(cs && cs[k]) || 0; UI.safe = { t: px('paddingTop'), b: px('paddingBottom'), l: px('paddingLeft'), r: px('paddingRight') };
-  const d = Math.min(3, window.devicePixelRatio || 1), w = window.innerWidth, h = window.innerHeight; if (!w || !h) return; if (V.w === w && V.h === h && V.d === d) { UI.dirty = true; return; } V.w = w; V.h = h; V.d = d;
+  const d = Math.min(3, window.devicePixelRatio || 1), w = window.innerWidth, h = tall(); V.ih = window.innerHeight; if (!w || !h) return; if (V.w === w && V.h === h && V.d === d) { UI.dirty = true; return; } V.w = w; V.h = h; V.d = d;
   const k = Math.max(1, Math.round(Math.min(w * d, h * d * 1.05) / 232)); V.W = Math.min(900, Math.ceil(w * d / k)); V.H = Math.min(900, Math.ceil(h * d / k)); V.k = k / d; V.cv.width = V.W; V.cv.height = V.H; V.cv.style.width = V.W * V.k + 'px'; V.cv.style.height = V.H * V.k + 'px'; V.g = V.cv.getContext('2d'); V.g.imageSmoothingEnabled = false;
   UI.cv.width = Math.round(w * d); UI.cv.height = Math.round(h * d); UI.cv.style.width = w + 'px'; UI.cv.style.height = h + 'px'; UI.W = w; UI.H = h; UI.d = d; UI.g = UI.cv.getContext('2d'); UI.dirty = true; V.scene = null; V.vig = null; V.hot = null; V.cold = null;
 }
