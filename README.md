@@ -22,8 +22,9 @@ You can't roll in water. Roll into it and you dive in head first.
 
 ## How it works
 
-- **Seven disasters:** wildfire, earthquake, tornado, flash flood, lightning storm, volcano and blizzard. One at a time with long warnings for the first 80 seconds, then more and more at once.
-- **Upgrades:** pick up blue XP orbs. When you have enough, the game stops and you choose an upgrade from a menu. Upgrades last for that run. Every one stacks, and each card shows what one more adds. About one card in a hundred is one of a kind, and a Lucky clover improves your odds.
+- **Seven disasters:** wildfire, earthquake, tornado, tsunami, lightning storm, volcano and blizzard. One at a time with long warnings for the first 80 seconds, then more and more at once.
+- **High and low ground:** the country has five steps, from river valleys to hilltops. Climbing slows you a little. Every tsunami leaves the water one step higher, up to three times, so the low ground goes under. The top two steps never flood, and a tsunami can't reach the hilltops. Water always slows you down, whatever you have picked up.
+- **Upgrades:** pick up blue XP orbs. When you have enough, the game stops and you choose an upgrade from a menu. Upgrades last for that run. Every one is a small step, they all stack, and each card shows what one more adds. The first of each has a plain name, like Hiking boots. After that the names are drawn at random from that upgrade's own list, and none comes up twice in a run. About one card in a hundred is one of a kind, and a Lucky clover improves your odds.
 - **Coins:** every ten seconds alive pays 2 coins in the first minute, 4 in the second, 6 in the third and so on. Every upgrade pays 5 or more. Coins are only ever earned by playing.
 - **Shop:** pack gear to start your next run with. Gear lasts that one run. A bigger bag is yours for good.
 - **Parachutes:** seven designs, unlocked by playing.
@@ -34,13 +35,14 @@ Everything is saved in the browser you play in.
 
 - `pix.js` sprite maker, `art.js` trees, cabins, flames and icons, `people.js` you, `chute.js` the seven parachutes
 - `land.js` the endless country, made a piece at a time just ahead of you, `fire.js` how fire spreads
+- `names.js` what every upgrade is called
 - `run.js` upgrades, coins, prices, records and saves
 - `game.js` running, rolling, diving, gliding, XP orbs, choosing upgrades, supplies and the clock
 - `sim.js` the disasters and how they build up
 - `things.js` how the disasters look, `view.js` the world, `jump.js` the plane, the fall, the parachute and the flare
 - `cover.js` the main screen, `screens.js` and `ui.js` the menus and gauges, `sound.js` all sound, `main.js` input and loading
 
-To change how hard it is, start with `STAGES`, `softAt`, `lvlNow` and `gapAt` in `sim.js`. To change what coins buy, see `PRICE` and `SLOTS` in `run.js`. What each stack is worth is in `FX`, and the odds are in `oddsNow`, both in `run.js`.
+To change how hard it is, start with `STAGES`, `softAt`, `lvlNow` and `gapAt` in `sim.js`. To change what coins buy, see `PRICE` and `SLOTS` in `run.js`. What each stack is worth is in `FX`, and the odds are in `oddsNow`, both in `run.js`. How high each step of the land is comes from `STEPS`, and how far the water can rise is `TOPSEA`, both in `land.js`.
 
 ## Fonts
 

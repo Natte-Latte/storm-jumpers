@@ -22,7 +22,7 @@ function diver(L, bank, f, flip = -1, ppm = 22) {
 const FALL = 8.6, RIDE = 11.5, DIVE = 1.6, DECK = 2.7, FLAREAT = .17, MID = WORLD / 2; // seconds falling, seconds under the wing, how long before the end you may pull, when you go through the cloud, and how low you may flare
 const room = (v, size, edge) => Math.max(120, MID - size / 2 - edge); // how far from the middle of the new country you can drift, so there is always land under the edges of the screen
 function beginJump() {
-  prepLand(); const sky = skyNow(), J = G.J = { t: 0, s: 0, lean: [0, 0], v: [0, 0], alt: 1, flips: 0, flip: -1, sway: 0, h: Math.random() * 6.283, bank: 0, trail: [], clouds: [], go: -1, pull: -1, green: 0, z: .27, ft: 10800 }, R = rng(G.build.L.seed + 5);
+  prepLand(run.sea || 0); const sky = skyNow(), J = G.J = { t: 0, s: 0, lean: [0, 0], v: [0, 0], alt: 1, flips: 0, flip: -1, sway: 0, h: Math.random() * 6.283, bank: 0, trail: [], clouds: [], go: -1, pull: -1, green: 0, z: .27, ft: 10800 }, R = rng(G.build.L.seed + 5);
   Object.assign(G, { mode: 'plane', T: 0, parts: [], smoke: [], stick: null, toast: [], dis: [], rings: [], lava: [], cracks: [], camps: [], falls: [], crates: [], chips: [], cloths: [], homes: [], bolts: [], pick: null, rows: null, L: null, F: null, snow: 0, rain: 0, ashes: 0, glitch: 0, flareRing: null, soaked: 0, why: '', me: newMe(MID, MID), m: { night: sky.night > .5, dusk: sky.dusk > .5 } }); for (let i = 0; i < 15; i++) J.clouds.push({ x: (R() - .5) * 420, y: (R() - .5) * 620, at: .3 + i * .36 + R() * .3, v: i % 3 }); for (let i = 0; i < 16; i++) J.clouds.push({ x: (R() - .5) * 360, y: (R() - .5) * 560, at: DECK - .5 + R() * .9, v: i % 3, deck: 1 }); UI.dirty = true;
 }
 function adopt() { // the country is ready: put you above it
