@@ -35,10 +35,14 @@ function waveEnts(e, ents, X0, Y0, W, H, T) { // the tsunami itself: a wall of w
 }
 
 function overTrees(g, X0, Y0, T) { // the warnings again, faintly, so a wood can't hide them
+  for (const e of G.dis) if (e.k === 'twister') for (const w of e.tw) drawCourse(g, w, X0, Y0, T);
   g.globalAlpha = .55; for (const e of G.rings) if (e.t > 0) ring(g, e.x - X0, e.y - Y0, e.r, e.k === 'bolt' ? '#ffe86a' : '#ff7a3a', 3); for (const c of G.cracks) if (c.t < c.warn) drawCrackAt(g, c, X0, Y0, T); g.globalAlpha = 1;
 }
 
 /* ---------- standing things ---------- */
+function drawCourse(g, w, X0, Y0, T) { // where the tornado is going: arrows laid on the ground ahead of it
+  const q = { ...w, bits: null }, n = 60; for (let i = 1; i <= n; i++) { roam(q, .05); if (i % 6 || i < 8) continue; const x = q.x - X0 | 0, y = q.y - Y0 | 0, c = cosT(q.a), s = sinT(q.a), on = ((T * 9 | 0) - i / 6 | 0) % 5 === 0, al = 1 - i / n * .45; for (const [col, dy] of [['rgba(20,12,32,.8)', 2], [on ? '#ffffff' : '#ffb83a', 0]]) { g.globalAlpha = al; g.fillStyle = col; for (let j = 0; j < 11; j++) for (const d of [-1, 1]) g.fillRect(x - c * j * .8 - s * d * j - 1 | 0, y + (-s * j * .8 + c * d * j) * .84 + dy | 0, 4, 3); } } g.globalAlpha = 1;
+}
 function drawTwister(g, w, x, y, T) { // turning bands of dust, wider toward the top, with whole trees going round in it
   const h = 128, r0 = 7, r1 = 40, grow = Math.min(1, w.t * 1.1), C = ['#6e6258', '#9a8b7a', '#c8b89e', '#3e3640']; for (let j = -5; j <= 5; j++) { const q = Math.sqrt(1 - (j / 6) ** 2) * 30; g.fillStyle = 'rgba(14,10,28,.4)'; g.fillRect(x - q | 0, y + j | 0, q * 2 | 0, 1); } const orbit = front => { for (const b of w.bits) { const a = b.a + T * b.s; if ((sinT(a) > 0) !== !!front) continue; const s = ART.tree[b.v], k = .8; g.save(); g.translate(x + cosT(a) * b.r | 0, y - b.h + sinT(a) * 8 | 0); g.rotate(a * 1.3); g.drawImage(s.cv, -s.ox * k, -s.h * k / 2, s.w * k, s.h * k); g.restore(); } }; orbit(0);
   for (let i = 0; i < h * grow; i += 2) { const u = i / h, r = lerp(r0, r1, u ** 1.5) * (1 + .1 * sinT(i * .4 - T * 12)) + (i < 10 ? (10 - i) * 1.1 : 0), cx = x + sinT(i * .05 - T * 2.6) * (3 + u * 13), yy = y - i | 0, sp = (i * .32 + T * 13) % 6.28319, a = cosT(sp) * r; g.fillStyle = C[3]; g.fillRect(cx - r - 1 | 0, yy, r * 2 + 2 | 0, 2); g.fillStyle = C[0]; g.fillRect(cx - r | 0, yy, r * 2 | 0, 2); g.fillStyle = C[1]; g.fillRect(cx - r + (r + a) * .45 | 0, yy, r * 1.1 | 0, 2); g.fillStyle = C[2]; g.fillRect(cx + a * .6 - r * .2 | 0, yy, Math.max(2, r * .42) | 0, 2); }
