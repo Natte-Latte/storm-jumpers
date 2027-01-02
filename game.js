@@ -11,7 +11,7 @@ function* buildLand(L) {
   if (!V.puffs) V.puffs = skyPuffs(); if (!ART.side) ART.side = planePix('jump', Math.PI / 2, 11, .3).done(); yield; for (let l = 21; l <= 49; l += 7) { for (let f = 0; f < 3; f++) for (const b of [0, -1, 1]) diver(you(), b, f, l); yield; } for (let d = 1; d < 5; d++) { for (let f = 0; f < 3; f++) for (const l of [35, 42]) diver(you(), 0, f, l, d); yield; } for (let i = 0; i < 72; i++) { wing(rec.chute, i / 24 * 6.28319, [0, 1, -1][i / 24 | 0]); G.ready = .88 + i / 600; yield; } for (let d = 0; d < 8; d++) { for (let f = 0; f < 8; f++) person(you(), 'run', d, f); yield; } G.ready = 1; G.build.done = 1; UI.dirty = true;
 }
 const stampFire = (s, k) => G.L.stamp(s, cellX(k) + (hash(k) - .5) * 4, cellY(k) + (hash(k + 9) - .5) * 4);
-function leaveMarks(F) { for (const k of F.log) stampFire(ART.char[k % 6], k); F.log.length = 0; for (const k of F.ash) stampFire(ART.char[(k * 7) % 6], k); F.ash.length = 0; }
+function leaveMarks(F) { for (const k of F.log) stampFire(ART.char[hash(k * 3) * 6 | 0], k); F.log.length = 0; for (const k of F.ash) stampFire(ART.char[hash(k * 3 + 1) * 6 | 0], k); F.ash.length = 0; }
 const newMe = (x, y) => ({ x, y, a: 1.57, t: 0, vx: 0, vy: 0, px: 0, py: 0, hurt: 0, roll: 0, cool: 0, dives: 1, face: 1.57, alt: 0, safe: 0, chute: 0, chill: 0 });
 
 /* ---------- steering ---------- */
